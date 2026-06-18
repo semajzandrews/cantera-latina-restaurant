@@ -1,0 +1,106 @@
+/* Fontshare — Clash Display (lane) + General Sans. Must precede the tailwind
+   import: CSS @import rules have to come before any other rule, and the tailwind
+   import expands into a large rule block. Font is also preconnected/linked in
+   layout.tsx for early loading. */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600&display=swap");
+@import "tailwindcss";
+
+/* Cantera Latina · Tokens
+   Concept: cantera = the stone quarry. Stone + masa + fire.
+   A charred near-black room lit by embers; fired-clay red, masa gold. */
+@theme {
+  --color-char:    #150F0C;
+  --color-char-2:  #1C1411;
+  --color-char-3:  #271B16;
+  --color-bone:    #F3E9DF;
+  --color-bone-2:  #C9B6A6;
+  --color-clay:    #B53B2B;
+  --color-clay-2:  #8E2C1F;
+  --color-masa:    #E4B25A;
+  --color-ember:   #FF7A1A;
+  --color-rule:    rgba(243,233,223,0.12);
+  --color-rule-2:  rgba(243,233,223,0.26);
+
+  --font-display: "Clash Display", "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "General Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --char:#150F0C; --char-2:#1C1411; --char-3:#271B16;
+    --bone:#F3E9DF; --bone-2:#C9B6A6;
+    --clay:#B53B2B; --clay-2:#8E2C1F; --masa:#E4B25A; --ember:#FF7A1A;
+    --rule:rgba(243,233,223,0.12); --rule-2:rgba(243,233,223,0.26);
+  }
+  html, body {
+    background: var(--char);
+    color: var(--bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--clay); color: var(--bone); }
+  h1,h2,h3 { font-family: var(--font-display); }
+}
+
+/* Stone grain — faint quarried texture */
+.stone-grain {
+  background-image:
+    radial-gradient(rgba(243,233,223,0.022) 1px, transparent 1px),
+    radial-gradient(rgba(228,178,90,0.016) 1px, transparent 1.5px);
+  background-size: 3px 3px, 8px 8px;
+}
+
+/* Clay hairline divider */
+.clay-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clay) 30%, var(--masa) 70%, transparent);
+}
+
+/* Ember static fallback glow (reduced-motion / no canvas) */
+.ember-fallback {
+  background:
+    radial-gradient(120% 72% at 50% 120%, rgba(255,122,26,0.40), rgba(181,59,43,0.14) 38%, transparent 64%),
+    radial-gradient(58% 40% at 50% 112%, rgba(228,178,90,0.28), transparent 70%);
+}
+
+/* Masked headline word reveal */
+.word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.06em; }
+.word-rise {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  animation: word-rise 0.95s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes word-rise { to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .word-rise { animation: none; transform: none; opacity: 1; }
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--clay);
+}
+
+.idx { font-family: var(--font-display); color: var(--clay); font-weight: 600; }
+
+.leader {
+  flex: 1 1 auto;
+  margin: 0 0.7rem 0.35rem;
+  border-bottom: 1px dotted var(--rule-2);
+  min-width: 1.5rem;
+}
+
+.rise-in { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(0.16,1,0.3,1); }
+.rise-in.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { opacity: 1; transform: none; transition: none; }
+}
+
+.dish-img { transition: transform .9s cubic-bezier(0.16,1,0.3,1), filter .6s ease; }
+.dish-card:hover .dish-img { transform: scale(1.06); filter: saturate(1.08) brightness(1.05); }
