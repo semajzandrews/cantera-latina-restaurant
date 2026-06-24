@@ -117,7 +117,7 @@ export default function Mesa() {
                     className="dish-img absolute inset-0 h-full w-full object-cover"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-l from-transparent via-char/10 to-char-2/40" />
+                <div className="absolute inset-0 bg-gradient-to-l from-transparent via-char/5 to-char-2/22" />
               </div>
             </Reveal>
           ))}
