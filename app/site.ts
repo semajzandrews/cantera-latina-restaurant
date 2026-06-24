@@ -31,4 +31,8 @@ export const IMG = {
   mariscos: px(36921418),      // seafood + plantains
   chocolate: px(37025285),     // colombian hot chocolate (desayuno)
   street: px(29285029),        // fruit stand + colombian flag
+  // hearth pillars — Piedra / Masa / Fuego
+  piedra: px(29476601, 1100),  // lava-stone molcajete + pestle, dried chiles
+  masa: px(36971424, 1100),    // corn tortillas on a comal over open flame
+  fuego: px(37297540, 1100),   // plantains caramelizing on the griddle
 };
