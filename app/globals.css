@@ -104,3 +104,18 @@
 
 .dish-img { transition: transform .9s cubic-bezier(0.16,1,0.3,1), filter .6s ease; }
 .dish-card:hover .dish-img { transform: scale(1.06); filter: saturate(1.08) brightness(1.05); }
+
+/* Hearth pillar imagery — graded warm-on-dark so three distinct photos
+   read as one palette, scrimmed so the editorial text stays legible. */
+.pillar-img {
+  filter: saturate(0.82) brightness(0.62) sepia(0.18) contrast(1.04);
+  transition: transform 1s cubic-bezier(0.16,1,0.3,1), filter .7s ease;
+}
+.pillar-card:hover .pillar-img {
+  transform: scale(1.05);
+  filter: saturate(0.95) brightness(0.74) sepia(0.12) contrast(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-img { transition: none; }
+  .pillar-card:hover .pillar-img { transform: none; }
+}
