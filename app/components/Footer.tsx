@@ -83,7 +83,7 @@ export default function Footer() {
             className="group inline-flex items-center gap-2 uppercase tracking-[0.2em] transition-colors hover:text-masa"
           >
             <span className="h-px w-6 bg-rule-2 transition-all group-hover:w-9 group-hover:bg-masa" />
-            Built by bysemaj.com
+            built bysemaj.com
           </a>
         </div>
       </div>
