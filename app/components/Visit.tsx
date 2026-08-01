@@ -1,6 +1,7 @@
 "use client";
 import Reveal from "./Reveal";
 import { SITE } from "../site";
+import { openOrder } from "./ComalLedger";
 
 const today = () => new Date().getDay(); // 0 = Sunday
 // map JS day index -> SITE.hours index (SITE.hours is Mon..Sun)
@@ -45,12 +46,20 @@ export default function Visit() {
               </p>
             </a>
 
-            <a
-              href={SITE.phoneHref}
-              className="mt-7 inline-flex items-center gap-2.5 bg-clay px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:bg-[var(--clay-2)]"
-            >
-              Call {SITE.phone}
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                onClick={openOrder}
+                className="inline-flex items-center gap-2.5 bg-clay px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:bg-[var(--clay-2)]"
+              >
+                Order ahead
+              </button>
+              <a
+                href={SITE.phoneHref}
+                className="inline-flex items-center gap-2.5 border border-rule-2 px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:border-masa hover:text-masa"
+              >
+                Call {SITE.phone}
+              </a>
+            </div>
 
             <div className="clay-rule mt-10 w-full opacity-50" />
 

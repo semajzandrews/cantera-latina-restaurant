@@ -1,5 +1,6 @@
 "use client";
 import { SITE } from "../site";
+import { openOrder } from "./ComalLedger";
 
 export default function Footer() {
   return (
@@ -22,12 +23,20 @@ export default function Footer() {
               Stone, masa and open fire on Main Street. From cafe con leche at first
               light to the last plate of the night.
             </p>
-            <a
-              href={SITE.phoneHref}
-              className="mt-7 inline-flex items-center gap-2.5 bg-clay px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:bg-[var(--clay-2)]"
-            >
-              Call to order
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                onClick={openOrder}
+                className="inline-flex items-center gap-2.5 bg-clay px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:bg-[var(--clay-2)]"
+              >
+                Order ahead
+              </button>
+              <a
+                href={SITE.phoneHref}
+                className="inline-flex items-center gap-2.5 border border-rule-2 px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:border-masa hover:text-masa"
+              >
+                Call {SITE.phone}
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:gap-16">

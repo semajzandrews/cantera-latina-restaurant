@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { SITE } from "../site";
+import { openOrder } from "./ComalLedger";
 
 const LINKS = [
   { label: "La Mesa", href: "#mesa" },
@@ -48,14 +49,22 @@ export default function Nav() {
           ))}
         </nav>
 
-        {/* Desktop: full call CTA. Mobile: 46px icon pill. */}
-        <a
-          href={SITE.phoneHref}
-          aria-label={`Call ${SITE.full} at ${SITE.phone}`}
-          className="hidden md:inline-flex items-center gap-2 border border-clay px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-masa hover:bg-clay hover:text-bone transition-colors"
-        >
-          {SITE.phone}
-        </a>
+        {/* Desktop: order CTA + phone. Mobile: 46px call pill (order lives in the bottom bar). */}
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={SITE.phoneHref}
+            aria-label={`Call ${SITE.full} at ${SITE.phone}`}
+            className="inline-flex items-center gap-2 border border-clay px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-masa hover:bg-clay hover:text-bone transition-colors"
+          >
+            {SITE.phone}
+          </a>
+          <button
+            onClick={openOrder}
+            className="inline-flex items-center gap-2 bg-clay px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-bone transition-colors hover:bg-[var(--clay-2)]"
+          >
+            Order ahead
+          </button>
+        </div>
         <a
           href={SITE.phoneHref}
           aria-label={`Call ${SITE.full}`}

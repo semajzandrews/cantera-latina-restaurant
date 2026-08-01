@@ -1,51 +1,8 @@
 "use client";
 import Reveal from "./Reveal";
 import { IMG } from "../site";
-
-type Item = { name: string; note: string; price: string };
-type Course = {
-  course: string;
-  es: string;
-  img?: string;
-  alt?: string;
-  items: Item[];
-};
-
-const COURSES: Course[] = [
-  {
-    course: "Morning",
-    es: "Desayuno",
-    img: IMG.chocolate,
-    alt: "Colombian hot chocolate served at Cantera Latina for breakfast",
-    items: [
-      { name: "Cafe con leche & calentado", note: "rice, beans, egg, arepa", price: "9" },
-      { name: "Huevos pericos", note: "scrambled eggs, scallion, tomato", price: "8" },
-      { name: "Chocolate santafereño", note: "hot chocolate, queso to melt in", price: "6" },
-    ],
-  },
-  {
-    course: "Hand-pressed",
-    es: "Masa",
-    img: IMG.arepas,
-    alt: "Arepas with avocado at Cantera Latina",
-    items: [
-      { name: "Arepa de huevo", note: "fried, egg-filled, off the comal", price: "5" },
-      { name: "Empanadas (3)", note: "beef or chicken, herb ají", price: "7" },
-      { name: "Arepa con queso", note: "griddled corn cake, melted cheese", price: "6" },
-    ],
-  },
-  {
-    course: "The plates",
-    es: "Platos fuertes",
-    img: IMG.paisa,
-    alt: "Bandeja paisa platter at Cantera Latina",
-    items: [
-      { name: "Bandeja paisa", note: "beans, rice, chicharrón, chorizo, egg, plantain", price: "19" },
-      { name: "Mariscada", note: "shrimp, mussels, fish, coconut rice", price: "22" },
-      { name: "Pernil con tostones", note: "slow-roast pork, twice-fried plantain", price: "16" },
-    ],
-  },
-];
+import { COURSES, money } from "../lib/menu";
+import { openOrder } from "./ComalLedger";
 
 export default function Mesa() {
   return (
@@ -65,9 +22,15 @@ export default function Mesa() {
           </div>
           <Reveal delay={120}>
             <p className="max-w-[36ch] text-[14px] leading-relaxed text-bone-2 md:text-right">
-              A working kitchen, not a tasting menu. Prices are a guide, the kitchen
-              and the day decide the rest. Call ahead and it is ready when you are.
+              A working kitchen, not a tasting menu. Order ahead and it is ready
+              when you are, straight from us, with no delivery app in the middle.
             </p>
+            <button
+              onClick={openOrder}
+              className="mt-6 inline-flex items-center gap-2.5 bg-clay px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:bg-[var(--clay-2)] md:mt-7"
+            >
+              Order ahead
+            </button>
           </Reveal>
         </div>
 
@@ -101,7 +64,7 @@ export default function Mesa() {
                       </div>
                       <span className="leader" />
                       <span className="font-display text-[1.1rem] font-semibold text-masa">
-                        ${it.price}
+                        {money(it.price)}
                       </span>
                     </li>
                   ))}
@@ -109,11 +72,11 @@ export default function Mesa() {
               </div>
               {/* photo accent */}
               <div className="dish-card relative hidden overflow-hidden bg-char-3 md:block">
-                {c.img && (
+                {IMG[c.imgKey] && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={c.img}
-                    alt={c.alt || ""}
+                    src={IMG[c.imgKey]}
+                    alt={c.alt}
                     className="dish-img absolute inset-0 h-full w-full object-cover"
                   />
                 )}

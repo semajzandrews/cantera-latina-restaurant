@@ -1,6 +1,7 @@
 "use client";
 import { SITE } from "../site";
 import EmberHearth from "./EmberHearth";
+import { openOrder } from "./ComalLedger";
 
 const HEADLINE = ["Stone.", "Masa.", "Open", "fire."];
 
@@ -54,18 +55,18 @@ export default function Hero({ heroImg }: { heroImg: string }) {
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={SITE.phoneHref}
+            <button
+              onClick={openOrder}
               className="group inline-flex items-center gap-2.5 bg-clay px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone transition-colors hover:bg-[var(--clay-2)]"
             >
-              Call to order
+              Order ahead
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            </button>
             <a
-              href="#mesa"
+              href={SITE.phoneHref}
               className="inline-flex items-center gap-2 border border-rule-2 px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-bone hover:border-masa hover:text-masa transition-colors"
             >
-              See the table
+              Call {SITE.phone}
             </a>
           </div>
         </div>
